@@ -1022,6 +1022,28 @@
         "points": 21
       },
       {
+        "team": "Brentford",
+        "played": 12,
+        "won": 5,
+        "drawn": 5,
+        "lost": 2,
+        "gf": 24,
+        "ga": 11,
+        "gd": 13,
+        "points": 20
+      },
+      {
+        "team": "Leeds United",
+        "played": 12,
+        "won": 5,
+        "drawn": 5,
+        "lost": 2,
+        "gf": 17,
+        "ga": 9,
+        "gd": 8,
+        "points": 20
+      },
+      {
         "team": "AFC Bournemouth",
         "played": 11,
         "won": 5,
@@ -1031,28 +1053,6 @@
         "ga": 14,
         "gd": 4,
         "points": 18
-      },
-      {
-        "team": "Brentford",
-        "played": 11,
-        "won": 4,
-        "drawn": 5,
-        "lost": 2,
-        "gf": 20,
-        "ga": 11,
-        "gd": 9,
-        "points": 17
-      },
-      {
-        "team": "Leeds United",
-        "played": 11,
-        "won": 4,
-        "drawn": 5,
-        "lost": 2,
-        "gf": 14,
-        "ga": 9,
-        "gd": 5,
-        "points": 17
       },
       {
         "team": "Chelsea",
@@ -1088,6 +1088,17 @@
         "points": 15
       },
       {
+        "team": "Aston Villa",
+        "played": 12,
+        "won": 3,
+        "drawn": 6,
+        "lost": 3,
+        "gf": 16,
+        "ga": 19,
+        "gd": -3,
+        "points": 15
+      },
+      {
         "team": "Hull City",
         "played": 11,
         "won": 3,
@@ -1096,17 +1107,6 @@
         "gf": 13,
         "ga": 11,
         "gd": 2,
-        "points": 14
-      },
-      {
-        "team": "Aston Villa",
-        "played": 11,
-        "won": 3,
-        "drawn": 5,
-        "lost": 3,
-        "gf": 14,
-        "ga": 17,
-        "gd": -3,
         "points": 14
       },
       {
@@ -1132,14 +1132,25 @@
         "points": 12
       },
       {
+        "team": "Ipswich Town",
+        "played": 12,
+        "won": 3,
+        "drawn": 3,
+        "lost": 6,
+        "gf": 17,
+        "ga": 24,
+        "gd": -7,
+        "points": 12
+      },
+      {
         "team": "Coventry City",
-        "played": 11,
+        "played": 12,
         "won": 4,
         "drawn": 0,
-        "lost": 7,
+        "lost": 8,
         "gf": 13,
-        "ga": 21,
-        "gd": -8,
+        "ga": 24,
+        "gd": -11,
         "points": 12
       },
       {
@@ -1151,17 +1162,6 @@
         "gf": 11,
         "ga": 13,
         "gd": -2,
-        "points": 11
-      },
-      {
-        "team": "Ipswich Town",
-        "played": 11,
-        "won": 3,
-        "drawn": 2,
-        "lost": 6,
-        "gf": 15,
-        "ga": 22,
-        "gd": -7,
         "points": 11
       },
       {
@@ -1177,13 +1177,13 @@
       },
       {
         "team": "Manchester United",
-        "played": 11,
+        "played": 12,
         "won": 1,
         "drawn": 5,
-        "lost": 5,
+        "lost": 6,
         "gf": 14,
-        "ga": 23,
-        "gd": -9,
+        "ga": 27,
+        "gd": -13,
         "points": 8
       },
       {
@@ -1465,7 +1465,7 @@
       }
     ]
   },
-  "last_checked": "2026-11-28T16:07:12Z",
+  "last_checked": "2026-11-28T19:55:18Z",
   "notes": [
     "premier_league and championship team lists above are placeholders for the note that team names in current_tables/predictions must match exactly (case-sensitive) the names in leagues.*.teams.",
     "current_tables.<league> is an ordered array (position = index + 1) of objects: {\"team\": <exact team name>, \"played\": int, \"won\": int, \"drawn\": int, \"lost\": int, \"gf\": int, \"ga\": int, \"gd\": int, \"points\": int}. Empty array = season not yet started / no data fetched yet.",
