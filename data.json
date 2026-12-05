@@ -1012,25 +1012,25 @@
       },
       {
         "team": "Brighton & Hove Albion",
-        "played": 13,
+        "played": 14,
         "won": 7,
-        "drawn": 2,
+        "drawn": 3,
         "lost": 4,
         "gf": 26,
         "ga": 10,
         "gd": 16,
-        "points": 23
+        "points": 24
       },
       {
-        "team": "AFC Bournemouth",
-        "played": 13,
+        "team": "Leeds United",
+        "played": 14,
         "won": 6,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 3,
-        "gf": 20,
-        "ga": 15,
-        "gd": 5,
-        "points": 22
+        "gf": 19,
+        "ga": 12,
+        "gd": 7,
+        "points": 23
       },
       {
         "team": "Chelsea",
@@ -1040,6 +1040,17 @@
         "lost": 6,
         "gf": 27,
         "ga": 24,
+        "gd": 3,
+        "points": 22
+      },
+      {
+        "team": "AFC Bournemouth",
+        "played": 14,
+        "won": 6,
+        "drawn": 4,
+        "lost": 4,
+        "gf": 20,
+        "ga": 17,
         "gd": 3,
         "points": 22
       },
@@ -1055,15 +1066,15 @@
         "points": 21
       },
       {
-        "team": "Leeds United",
-        "played": 13,
+        "team": "Hull City",
+        "played": 14,
         "won": 5,
-        "drawn": 5,
+        "drawn": 6,
         "lost": 3,
-        "gf": 17,
-        "ga": 11,
-        "gd": 6,
-        "points": 20
+        "gf": 19,
+        "ga": 14,
+        "gd": 5,
+        "points": 21
       },
       {
         "team": "Tottenham Hotspur",
@@ -1088,26 +1099,15 @@
         "points": 19
       },
       {
-        "team": "Hull City",
-        "played": 13,
-        "won": 4,
-        "drawn": 6,
-        "lost": 3,
-        "gf": 17,
-        "ga": 14,
-        "gd": 3,
-        "points": 18
-      },
-      {
         "team": "Aston Villa",
-        "played": 13,
+        "played": 14,
         "won": 4,
-        "drawn": 6,
+        "drawn": 7,
         "lost": 3,
-        "gf": 18,
-        "ga": 20,
+        "gf": 21,
+        "ga": 23,
         "gd": -2,
-        "points": 18
+        "points": 19
       },
       {
         "team": "Everton",
@@ -1122,25 +1122,25 @@
       },
       {
         "team": "Coventry City",
-        "played": 13,
+        "played": 14,
         "won": 5,
         "drawn": 0,
-        "lost": 8,
-        "gf": 15,
-        "ga": 24,
-        "gd": -9,
+        "lost": 9,
+        "gf": 16,
+        "ga": 27,
+        "gd": -11,
         "points": 15
       },
       {
         "team": "Nottingham Forest",
-        "played": 13,
+        "played": 14,
         "won": 3,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 6,
         "gf": 13,
         "ga": 18,
         "gd": -5,
-        "points": 13
+        "points": 14
       },
       {
         "team": "Fulham",
@@ -1155,14 +1155,25 @@
       },
       {
         "team": "Ipswich Town",
-        "played": 13,
+        "played": 14,
         "won": 3,
         "drawn": 3,
-        "lost": 7,
-        "gf": 17,
-        "ga": 26,
-        "gd": -9,
+        "lost": 8,
+        "gf": 18,
+        "ga": 28,
+        "gd": -10,
         "points": 12
+      },
+      {
+        "team": "Manchester United",
+        "played": 14,
+        "won": 2,
+        "drawn": 5,
+        "lost": 7,
+        "gf": 18,
+        "ga": 30,
+        "gd": -12,
+        "points": 11
       },
       {
         "team": "Sunderland",
@@ -1176,26 +1187,15 @@
         "points": 9
       },
       {
-        "team": "Manchester United",
-        "played": 13,
-        "won": 1,
-        "drawn": 5,
-        "lost": 7,
-        "gf": 15,
-        "ga": 29,
-        "gd": -14,
-        "points": 8
-      },
-      {
         "team": "Crystal Palace",
-        "played": 13,
+        "played": 14,
         "won": 2,
-        "drawn": 1,
+        "drawn": 2,
         "lost": 10,
-        "gf": 15,
-        "ga": 32,
+        "gf": 18,
+        "ga": 35,
         "gd": -17,
-        "points": 7
+        "points": 8
       }
     ],
     "championship": [
@@ -1465,7 +1465,7 @@
       }
     ]
   },
-  "last_checked": "2026-12-05T16:18:08Z",
+  "last_checked": "2026-12-05T20:21:41Z",
   "notes": [
     "premier_league and championship team lists above are placeholders for the note that team names in current_tables/predictions must match exactly (case-sensitive) the names in leagues.*.teams.",
     "current_tables.<league> is an ordered array (position = index + 1) of objects: {\"team\": <exact team name>, \"played\": int, \"won\": int, \"drawn\": int, \"lost\": int, \"gf\": int, \"ga\": int, \"gd\": int, \"points\": int}. Empty array = season not yet started / no data fetched yet.",
