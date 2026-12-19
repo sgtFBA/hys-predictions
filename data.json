@@ -1023,13 +1023,24 @@
       },
       {
         "team": "Brentford",
-        "played": 15,
+        "played": 16,
         "won": 6,
         "drawn": 7,
-        "lost": 2,
-        "gf": 28,
-        "ga": 13,
-        "gd": 15,
+        "lost": 3,
+        "gf": 29,
+        "ga": 17,
+        "gd": 12,
+        "points": 25
+      },
+      {
+        "team": "Newcastle United",
+        "played": 16,
+        "won": 7,
+        "drawn": 4,
+        "lost": 5,
+        "gf": 25,
+        "ga": 21,
+        "gd": 4,
         "points": 25
       },
       {
@@ -1066,6 +1077,17 @@
         "points": 23
       },
       {
+        "team": "AFC Bournemouth",
+        "played": 16,
+        "won": 6,
+        "drawn": 5,
+        "lost": 5,
+        "gf": 22,
+        "ga": 22,
+        "gd": 0,
+        "points": 23
+      },
+      {
         "team": "Aston Villa",
         "played": 15,
         "won": 5,
@@ -1074,28 +1096,6 @@
         "gf": 27,
         "ga": 23,
         "gd": 4,
-        "points": 22
-      },
-      {
-        "team": "Newcastle United",
-        "played": 15,
-        "won": 6,
-        "drawn": 4,
-        "lost": 5,
-        "gf": 21,
-        "ga": 20,
-        "gd": 1,
-        "points": 22
-      },
-      {
-        "team": "AFC Bournemouth",
-        "played": 15,
-        "won": 6,
-        "drawn": 4,
-        "lost": 5,
-        "gf": 21,
-        "ga": 21,
-        "gd": 0,
         "points": 22
       },
       {
@@ -1121,6 +1121,17 @@
         "points": 18
       },
       {
+        "team": "Coventry City",
+        "played": 16,
+        "won": 5,
+        "drawn": 1,
+        "lost": 10,
+        "gf": 17,
+        "ga": 34,
+        "gd": -17,
+        "points": 16
+      },
+      {
         "team": "Nottingham Forest",
         "played": 15,
         "won": 3,
@@ -1129,17 +1140,6 @@
         "gf": 15,
         "ga": 20,
         "gd": -5,
-        "points": 15
-      },
-      {
-        "team": "Coventry City",
-        "played": 15,
-        "won": 5,
-        "drawn": 0,
-        "lost": 10,
-        "gf": 16,
-        "ga": 33,
-        "gd": -17,
         "points": 15
       },
       {
@@ -1465,7 +1465,7 @@
       }
     ]
   },
-  "last_checked": "2026-12-19T13:07:53Z",
+  "last_checked": "2026-12-19T16:56:40Z",
   "notes": [
     "premier_league and championship team lists above are placeholders for the note that team names in current_tables/predictions must match exactly (case-sensitive) the names in leagues.*.teams.",
     "current_tables.<league> is an ordered array (position = index + 1) of objects: {\"team\": <exact team name>, \"played\": int, \"won\": int, \"drawn\": int, \"lost\": int, \"gf\": int, \"ga\": int, \"gd\": int, \"points\": int}. Empty array = season not yet started / no data fetched yet.",
