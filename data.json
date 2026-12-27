@@ -979,14 +979,14 @@
     "premier_league": [
       {
         "team": "Arsenal",
-        "played": 16,
+        "played": 17,
         "won": 11,
-        "drawn": 4,
+        "drawn": 5,
         "lost": 1,
-        "gf": 28,
-        "ga": 14,
+        "gf": 29,
+        "ga": 15,
         "gd": 14,
-        "points": 37
+        "points": 38
       },
       {
         "team": "Manchester City",
@@ -1111,13 +1111,13 @@
       },
       {
         "team": "Nottingham Forest",
-        "played": 16,
+        "played": 17,
         "won": 4,
         "drawn": 6,
-        "lost": 6,
+        "lost": 7,
         "gf": 17,
-        "ga": 21,
-        "gd": -4,
+        "ga": 23,
+        "gd": -6,
         "points": 18
       },
       {
@@ -1154,6 +1154,17 @@
         "points": 16
       },
       {
+        "team": "Manchester United",
+        "played": 17,
+        "won": 3,
+        "drawn": 5,
+        "lost": 9,
+        "gf": 23,
+        "ga": 35,
+        "gd": -12,
+        "points": 14
+      },
+      {
         "team": "Fulham",
         "played": 17,
         "won": 2,
@@ -1162,6 +1173,17 @@
         "gf": 15,
         "ga": 27,
         "gd": -12,
+        "points": 13
+      },
+      {
+        "team": "Crystal Palace",
+        "played": 17,
+        "won": 3,
+        "drawn": 4,
+        "lost": 10,
+        "gf": 23,
+        "ga": 39,
+        "gd": -16,
         "points": 13
       },
       {
@@ -1174,28 +1196,6 @@
         "ga": 35,
         "gd": -17,
         "points": 13
-      },
-      {
-        "team": "Crystal Palace",
-        "played": 16,
-        "won": 3,
-        "drawn": 3,
-        "lost": 10,
-        "gf": 22,
-        "ga": 38,
-        "gd": -16,
-        "points": 12
-      },
-      {
-        "team": "Manchester United",
-        "played": 16,
-        "won": 2,
-        "drawn": 5,
-        "lost": 9,
-        "gf": 21,
-        "ga": 35,
-        "gd": -14,
-        "points": 11
       }
     ],
     "championship": [
@@ -1465,7 +1465,7 @@
       }
     ]
   },
-  "last_checked": "2026-12-27T17:59:40Z",
+  "last_checked": "2026-12-27T22:07:45Z",
   "notes": [
     "premier_league and championship team lists above are placeholders for the note that team names in current_tables/predictions must match exactly (case-sensitive) the names in leagues.*.teams.",
     "current_tables.<league> is an ordered array (position = index + 1) of objects: {\"team\": <exact team name>, \"played\": int, \"won\": int, \"drawn\": int, \"lost\": int, \"gf\": int, \"ga\": int, \"gd\": int, \"points\": int}. Empty array = season not yet started / no data fetched yet.",
