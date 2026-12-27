@@ -1055,6 +1055,17 @@
         "points": 26
       },
       {
+        "team": "Chelsea",
+        "played": 17,
+        "won": 8,
+        "drawn": 2,
+        "lost": 7,
+        "gf": 33,
+        "ga": 30,
+        "gd": 3,
+        "points": 26
+      },
+      {
         "team": "Hull City",
         "played": 17,
         "won": 6,
@@ -1075,17 +1086,6 @@
         "ga": 23,
         "gd": 3,
         "points": 25
-      },
-      {
-        "team": "Chelsea",
-        "played": 16,
-        "won": 7,
-        "drawn": 2,
-        "lost": 7,
-        "gf": 30,
-        "ga": 29,
-        "gd": 1,
-        "points": 23
       },
       {
         "team": "Tottenham Hotspur",
@@ -1144,13 +1144,13 @@
       },
       {
         "team": "Coventry City",
-        "played": 16,
+        "played": 17,
         "won": 5,
         "drawn": 1,
-        "lost": 10,
-        "gf": 17,
-        "ga": 34,
-        "gd": -17,
+        "lost": 11,
+        "gf": 18,
+        "ga": 37,
+        "gd": -19,
         "points": 16
       },
       {
@@ -1465,7 +1465,7 @@
       }
     ]
   },
-  "last_checked": "2026-12-27T14:27:35Z",
+  "last_checked": "2026-12-27T17:59:40Z",
   "notes": [
     "premier_league and championship team lists above are placeholders for the note that team names in current_tables/predictions must match exactly (case-sensitive) the names in leagues.*.teams.",
     "current_tables.<league> is an ordered array (position = index + 1) of objects: {\"team\": <exact team name>, \"played\": int, \"won\": int, \"drawn\": int, \"lost\": int, \"gf\": int, \"ga\": int, \"gd\": int, \"points\": int}. Empty array = season not yet started / no data fetched yet.",
