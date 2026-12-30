@@ -76,6 +76,14 @@ EXTRA_ALIASES = {
     "wrexham afc": "Wrexham AFC",
 }
 
+# ESPN's public standings feed (no key needed). Added 30 Dec 2026 after
+# football-data.org's Championship feed got stuck at 180 matches from
+# 17 Nov onwards and never recovered.
+ESPN_LEAGUES = {
+    "premier_league": "eng.1",
+    "championship": "eng.2",
+}
+
 COMPETITIONS = {
     "premier_league": "PL",
     "championship": "ELC",
@@ -158,6 +166,52 @@ def fetch_standings_table(competition_code, canonical, alias_map, season=None):
         problems.append(f"standings had {len(ordered)} usable teams, expected {len(canonical)}")
     played_total = sum(t["played"] for t in ordered) // 2
     return ordered, played_total, problems
+
+
+def fetch_espn_table(league_key, canonical, alias_map, season=None):
+    """Third source: ESPN's standings. Its points include any deductions
+    (e.g. Southampton -4), which a table built from raw results can't.
+    Returns (ordered, played_total, problems) like the other sources."""
+    url = f"https://site.api.espn.com/apis/v2/sports/soccer/{ESPN_LEAGUES[league_key]}/standings"
+    if season:
+        url += f"?season={season}"
+    req = urllib.request.Request(url, headers={"User-Agent": "hys-predictions/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+
+    children = payload.get("children") or [payload]
+    entries = (children[0].get("standings") or {}).get("entries") or []
+    rows, problems = [], []
+    for entry in entries:
+        team = entry.get("team") or {}
+        raw = team.get("displayName") or team.get("name") or ""
+        name = normalize_name(raw, alias_map)
+        if name is None:
+            name = normalize_name(team.get("shortDisplayName", ""), alias_map)
+        if name is None or name not in canonical:
+            problems.append(raw)
+            continue
+        stats = {st.get("name"): st.get("value") for st in entry.get("stats", [])}
+        try:
+            gf, ga = int(stats["pointsFor"]), int(stats["pointsAgainst"])
+            rows.append({
+                "team": name,
+                "played": int(stats["gamesPlayed"]),
+                "won": int(stats["wins"]),
+                "drawn": int(stats["ties"]),
+                "lost": int(stats["losses"]),
+                "gf": gf,
+                "ga": ga,
+                "gd": gf - ga,
+                "points": int(stats["points"]),
+            })
+        except (KeyError, TypeError, ValueError):
+            problems.append(f"{raw}: missing stats")
+    if len(rows) != len(canonical) or len({r["team"] for r in rows}) != len(rows):
+        problems.append(f"ESPN had {len(rows)} usable teams, expected {len(canonical)}")
+    rows.sort(key=lambda r: (-r["points"], -r["gd"], -r["gf"], r["team"]))
+    played_total = sum(r["played"] for r in rows) // 2
+    return rows, played_total, problems
 
 
 def matches_in_table(table):
@@ -297,13 +351,23 @@ def main():
         except Exception as e:
             print(f"WARNING: failed to fetch {league_key} standings ({e})", file=sys.stderr)
 
+        try:
+            ordered, played_total, problems = fetch_espn_table(league_key, canonical, alias_map, season)
+            if problems:
+                print(f"WARNING: {league_key} ESPN unusable: {problems}", file=sys.stderr)
+            elif played_total:
+                candidates.append((played_total, "espn", ordered))
+        except Exception as e:
+            print(f"WARNING: failed to fetch {league_key} from ESPN ({e})", file=sys.stderr)
+
         if not candidates:
             print(f"{league_key}: no usable data this run, leaving current_tables as-is")
             continue
 
         for total, source, _ in candidates:
             print(f"{league_key}: {source} source has {total} finished matches")
-        best_total, best_source, best_ordered = max(candidates, key=lambda c: c[0])
+        # On a tie prefer ESPN - its points include deductions.
+        best_total, best_source, best_ordered = max(candidates, key=lambda c: (c[0], c[1] == "espn"))
 
         # Matches never un-finish. If the API now returns fewer than we
         # already have, its feed has gone patchy (this happened 17 Nov 2026
